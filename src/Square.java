@@ -10,6 +10,8 @@
  * @version: Jan 2023
  */
 
+import java.awt.*;
+
 public class Square {
 
     private String marker;
@@ -17,15 +19,18 @@ public class Square {
     private int col;
     private boolean isWinningSquare;
 
+    private TicTacToeViewer view;
+
     /**
      * Constructor to initialize one Square of the
      * TicTacToe board
      * @param row the row the square is in
      * @param col the column the square is in
      */
-    public Square(int row, int col) {
+    public Square(int row, int col, TicTacToeViewer view) {
         this.row = row;
         this.col = col;
+        this.view = view;
 
         this.marker = TicTacToe.BLANK;
         this.isWinningSquare = false;
@@ -57,5 +62,26 @@ public class Square {
      */
     public String toString() {
         return this.marker;
+    }
+
+    public void draw(Graphics g) {
+        int x = 100 + col * 100;
+        int y = 100 + row * 100;
+
+        if (isWinningSquare) {
+            g.setColor(Color.green);
+            g.fillRect(x, y, 100, 100);
+        }
+
+        g.setColor(Color.black);
+        g.drawRect(x, y, 100, 100);
+
+        if (this.marker.equals("X")) {
+            Image xImg = view.getImages()[0];
+            g.drawImage(xImg, x, y, 100, 100, view);
+        } else if (marker.equals("O")){
+            Image oImg = view.getImages()[1];
+            g.drawImage(oImg, x, y, 100, 100, view);
+        }
     }
 }
